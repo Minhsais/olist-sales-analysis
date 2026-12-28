@@ -41,6 +41,21 @@ The data files are not included in this repository.
 
 ## Data decisions
 
+**D1. Order statuses: only `delivered` orders count.** They are 96,478 of 99,441 orders (97.0%; profile query 1). The other orders were cancelled or not yet completed, so they have no confirmed delivery or final sale.
+
+**D2. Date window: purchases from 2017-01 to 2018-08.** This keeps 99,092 of 99,441 orders (99.6%; profile query 2). The months before it have at most 324 orders and November 2016 has none, while September and October 2018 have only 16 and 4. Including them would make the trend look like a sudden start and a collapse.
+
+**D3. Missing delivery dates.** 8 delivered orders have no delivery date (profile query 3). They stay in Revenue and Orders, because the sale happened, but are left out of Days late and Late share, because lateness can't be calculated.
+
+**D4. Impossible dates: none found.** No order was delivered before it was purchased (profile query 4), so no orders are removed for this reason.
+
+**D5. One review per order: the latest one.** 547 orders have more than one review (profile query 6). Only the review with the latest answer timestamp is used, so no order counts twice and the score reflects the customer's final opinion. No order has two reviews with the same timestamp, so the latest one is always clear.
+
+**D6. Category labels.** Categories are shown in English. 2 categories (13 products) have no translation and keep their Portuguese name. 610 of 32,951 products (1.9%) have no category and are labelled `unknown` (profile query 8). None of them are removed, so total revenue stays complete.
+
+**D7. Minimum 100 orders per state for Q5.** AC (80), AP (67) and RR (40) are left out of the state ranking (187 of 96,211 orders, 0.2%; profile query 7), because a few late orders would change their late share a lot. They still count in all other metrics.
+
+**D8. A customer is one `customer_unique_id`.** `customer_id` is new for every order (99,441 IDs for 99,441 orders), so it would give a repeat rate of 0%. `customer_unique_id` identifies 96,096 actual people (profile query 5).
 _To be added: order statuses, date window and cleaning rules._
 
 ## Metric definitions
