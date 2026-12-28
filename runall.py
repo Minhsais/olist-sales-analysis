@@ -1,5 +1,6 @@
 # run_all.py: rebuilds olist.duckdb by running sql/*.sql in name order
 import sys
+import os
 import time
 from pathlib import Path
 import duckdb
@@ -8,8 +9,8 @@ ROOT = Path(__file__).resolve().parent   # project folder, wherever you run from
 DB_PATH = ROOT / "olist.duckdb"
 SQL_DIR = ROOT / "sql"
 
-
 def main():
+    os.chdir(ROOT) 
     # 1. Find the SQL files: only directly in sql/, so sql/checks/ is skipped
     sql_files = sorted(SQL_DIR.glob("*.sql"))
     if not sql_files:
