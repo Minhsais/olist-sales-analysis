@@ -101,7 +101,15 @@ The date window applies to the purchase date. Exact dates and order statuses are
 
 ## Dashboard
 
-_To be added._
+Built in Power BI (browser version) on a three-table model (`dates`, `orders`, `items`). The measures are written in DAX, and their totals match the SQL results.
+
+**Delivery and reviews**
+
+![Dashboard page on late deliveries and customer reviews](dashboard/page2_delivery.png)
+
+**Sales overview**
+
+![Dashboard page with revenue per month and top categories](dashboard/page1_sales.png)
 
 ## Limitations
 
@@ -116,6 +124,7 @@ _To be added._
 2. Download the dataset from Kaggle and put the CSV files in `data/raw/`.
 3. Run `python runall.py` to build `olist.duckdb`.
 4. Open `analysis/stats_test.ipynb` and run all cells.
+5. Optional: run `python export_powerbi.py` to create the Excel file used by the dashboard.
 
 ## Repo structure
 
@@ -126,4 +135,6 @@ sql/                   load, clean and one file per question
 sql/checks/            data profiling (run by hand)
 analysis/              statistical test
 requirements.txt       Python packages
+export_powerbi.py      exports the clean data for Power BI
+dashboard/             dashboard screenshots
 ```
