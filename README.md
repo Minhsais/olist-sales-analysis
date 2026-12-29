@@ -74,11 +74,15 @@ The date window applies to the purchase date. Exact dates and order statuses are
 
 ## Method
 
-_To be added._
+1. Load the CSV files into DuckDB without changes (`sql/01_load.sql`).
+2. Profile the data and write down each data decision (`sql/checks/01_profile.sql`).
+3. Build clean views that apply those decisions once (`sql/02_clean.sql`).
+4. Answer each question in its own SQL file and check the totals against each other.
+5. Test the headline finding with a Mann-Whitney test, a bootstrap confidence interval and two robustness checks.
 
 ## Findings
 
-**1. Late orders get much worse reviews (headline).** 62.4% of late orders get a bad review (1-2 stars), compared with 9.2% of on-time orders: a gap of 53.2 percentage points (95% CI: 52.0 to 54.3). Orders 8+ days late average 1.70 stars, against 4.29 for on-time orders. Late orders are only 6.7% of reviewed orders but receive about a third of all bad reviews. ([SQL](sql/13_q4_late_reviews.sql), [stats test](analysis/stats_test.ipynb))
+**1. Late orders get much worse reviews (headline).** 62.4% of late orders get a bad review (1-2 stars), compared with 9.2% of on-time orders: a gap of 53.2 percentage points (95% CI: 52.0 to 54.3). Orders 8+ days late average 1.70 stars, against 4.29 for on-time orders. Late orders are only 6.7% of reviewed orders but receive about a third of all bad reviews. The score falls fastest in the first week: from 4.03 on the promised day to 2.68 at 3 days late and 1.81 at 6 days late, then it levels off. ([SQL](sql/13_q4_late_reviews.sql), [stats test](analysis/stats_test.ipynb))
 
 **2. Rio de Janeiro is the best place to start improving delivery.** The highest late shares are in the Northeast (AL 21.5%, MA 17.5%, SE 15.4%), but those states have few orders. RJ combines a high late share (12.1%, against 6.8% overall) with 1,495 late orders. ([SQL](sql/14_q5_states.sql))
 
@@ -90,7 +94,10 @@ _To be added._
 
 ## Recommendations
 
-_To be added._
+1. **Prevent short delays first.** Scores fall fastest in the first week, so getting orders in on time should help more than shortening delays that are already long.
+2. **Start in Rio de Janeiro.** It has both a high late share and many late orders. If its late share fell to the overall 6.8%, about 660 fewer orders would have been late.
+3. **Test a second-purchase offer on a small group.** Only 3.0% of customers return, so measure whether an offer changes that before spending more.
+
 
 ## Dashboard
 
@@ -105,8 +112,18 @@ _To be added._
 
 ## How to run
 
-_To be added._
+1. Use Python 3.12 and run `pip install -r requirements.txt`.
+2. Download the dataset from Kaggle and put the CSV files in `data/raw/`.
+3. Run `python runall.py` to build `olist.duckdb`.
+4. Open `analysis/stats_test.ipynb` and run all cells.
 
 ## Repo structure
 
-_To be added._
+
+```
+runall.py              runs all SQL files in order
+sql/                   load, clean and one file per question
+sql/checks/            data profiling (run by hand)
+analysis/              statistical test
+requirements.txt       Python packages
+```

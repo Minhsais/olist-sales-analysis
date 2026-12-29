@@ -27,3 +27,16 @@ SELECT
 FROM reviewed
 GROUP BY delay_group
 ORDER BY delay_group;
+
+
+-- Average score per exact number of days late, for charting
+CREATE OR REPLACE TABLE result_q4_by_day AS
+SELECT
+  o.days_late,
+  COUNT(*) AS orders,
+  AVG(r.review_score) AS avg_review
+FROM clean_orders o
+JOIN clean_reviews r ON o.order_id = r.order_id
+WHERE o.days_late BETWEEN -20 AND 30
+GROUP BY o.days_late
+ORDER BY o.days_late;
