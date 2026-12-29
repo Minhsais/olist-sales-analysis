@@ -56,7 +56,6 @@ The data files are not included in this repository.
 **D7. Minimum 100 orders per state for Q5.** AC (80), AP (67) and RR (40) are left out of the state ranking (187 of 96,211 orders, 0.2%; profile query 7), because a few late orders would change their late share a lot. They still count in all other metrics.
 
 **D8. A customer is one `customer_unique_id`.** `customer_id` is new for every order (99,441 IDs for 99,441 orders), so it would give a repeat rate of 0%. `customer_unique_id` identifies 96,096 actual people (profile query 5).
-_To be added: order statuses, date window and cleaning rules._
 
 ## Metric definitions
 
@@ -79,7 +78,15 @@ _To be added._
 
 ## Findings
 
-_To be added._
+**1. Late orders get much worse reviews (headline).** 62.4% of late orders get a bad review (1-2 stars), compared with 9.2% of on-time orders: a gap of 53.2 percentage points (95% CI: 52.0 to 54.3). Orders 8+ days late average 1.70 stars, against 4.29 for on-time orders. Late orders are only 6.7% of reviewed orders but receive about a third of all bad reviews. ([SQL](sql/13_q4_late_reviews.sql), [stats test](analysis/stats_test.ipynb))
+
+**2. Rio de Janeiro is the best place to start improving delivery.** The highest late shares are in the Northeast (AL 21.5%, MA 17.5%, SE 15.4%), but those states have few orders. RJ combines a high late share (12.1%, against 6.8% overall) with 1,495 late orders. ([SQL](sql/14_q5_states.sql))
+
+**3. Growth came from more orders, not bigger ones.** Monthly revenue rose from R$ 112k in January 2017 to a peak of R$ 988k in November 2017, then levelled off at R$ 826k-978k in 2018. Average order value stayed between R$ 124 and R$ 149. ([SQL](sql/10_q1_monthly.sql))
+
+**4. Half the revenue comes from 8 of 74 categories.** health_beauty leads with R$ 1.23 million (9.3%), and the top 10 bring in 62.5%. ([SQL](sql/11_q2_categories.sql))
+
+**5. Almost all customers buy only once.** Only 3.0% (2,789 of 93,104) ordered more than once, so sales depend on finding new customers. ([SQL](sql/12_q3_repeat.sql))
 
 ## Recommendations
 
@@ -91,7 +98,10 @@ _To be added._
 
 ## Limitations
 
-_To be added._
+- The link between late delivery and bad reviews is an association, not proof of cause. For example, a poor seller may both ship late and send worse products.
+- 643 delivered orders (0.7%) have no review and are not part of the review analysis.
+- Customers who first bought near August 2018 had little time to return, so the repeat-customer rate is probably a low estimate.
+- The data covers 2017-01 to 2018-08 and may not describe the business today.
 
 ## How to run
 
