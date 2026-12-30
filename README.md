@@ -2,6 +2,9 @@
 
 Sales analysis of the Olist Brazilian e-commerce dataset, using SQL (DuckDB), Python and Power BI.
 
+**Key finding:** 62% of late orders get a bad review, compared with 9% of on-time orders. Scores fall fastest in the first week of delay.
+
+![Dashboard page on late deliveries and customer reviews](dashboard/page2_delivery.png)
 ## Business questions
 
 Headline question: Q4, because it links operations (delivery) to customer experience (reviews) and can be tested statistically.
